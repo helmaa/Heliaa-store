@@ -1,3 +1,19 @@
+// Supabase browser connection. Publishable key is designed for browser use.
+const SUPABASE_URL = "https://utnqjuyoessjxnfyemwt.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_wl4-h99ex8is07IiX3g76Q_i6QLEE1f";
+const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+
+async function checkSupabaseConnection() {
+  const status = document.getElementById("dbStatus");
+  if (!status) return;
+  if (!supabaseClient) { status.textContent = "Library belum termuat"; return; }
+  try {
+    const { error } = await supabaseClient.from("products").select("id").limit(1);
+    if (error) { status.textContent = "Koneksi aktif; tabel/policy perlu dicek"; console.warn("Supabase products check:", error.message); }
+    else { status.textContent = "Terhubung"; }
+  } catch (err) { status.textContent = "Belum terhubung"; console.warn("Supabase connection check:", err); }
+}
+
 // Heliaa Store starter storefront.
 // Demo catalog and cart only. Connect a secure backend before accepting real orders.
 const ADMIN_WHATSAPP = "6281234567890"; // GANTI dengan nomor WhatsApp admin, format internasional tanpa +
@@ -43,4 +59,4 @@ $("checkoutBtn").addEventListener("click",()=>{
 $("helpWhatsApp").href=`https://wa.me/${ADMIN_WHATSAPP}`;
 $("year").textContent=new Date().getFullYear();
 $("searchToggle").addEventListener("click",()=>{$("searchInput").focus();$("produk").scrollIntoView({behavior:"smooth"})});
-renderProducts();save();
+renderProducts();save();checkSupabaseConnection();
