@@ -14,7 +14,7 @@ export async function onRequestGet({ env }) {
       {
         method: "GET",
         headers: {
-          Authorization: `Bearer ${osk_test_neW8t0gVKBRYCKueiiQIXHi7YTDiiKjoAVBdBwDjhOzzf79s}`,
+          Authorization: `Bearer ${apiKey}`,
           Accept: "application/json"
         }
       }
