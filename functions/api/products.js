@@ -3,7 +3,7 @@ export async function onRequestGet({ env }) {
 
   if (!apiKey) {
     return Response.json(
-      { success: false, message: "API key belum dikonfigurasi." },
+      { success: false, message: "." },
       { status: 500 }
     );
   }
@@ -14,7 +14,7 @@ export async function onRequestGet({ env }) {
       {
         method: "GET",
         headers: {
-          Authorization: `Bearer ${apiKey}`,
+          Authorization: `Bearer ${apiKeyosk_test_neW8t0gVKBRYCKueiiQIXHi7YTDiiKjoAVBdBwDjhOzzf79s}`,
           Accept: "application/json"
         }
       }
