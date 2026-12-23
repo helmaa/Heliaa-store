@@ -16,13 +16,37 @@ async function checkSupabaseConnection() {
 
 // Heliaa Store starter storefront.
 // Demo catalog and cart only. Connect a secure backend before accepting real orders.
-const ADMIN_WHATSAPP = "6281234567890"; // GANTI dengan nomor WhatsApp admin, format internasional tanpa +
-const products = [
-  {id:"p1",name:"Design Suite",category:"Desain",desc:"Contoh listing aplikasi desain premium.",price:25000,mark:"DS"},
-  {id:"p2",name:"Video Editor Pro",category:"Editing",desc:"Contoh listing aplikasi editing video.",price:30000,mark:"VE"},
-  {id:"p3",name:"Music Plus",category:"Hiburan",desc:"Contoh listing layanan hiburan digital.",price:20000,mark:"MP"},
-  {id:"p4",name:"Productivity Cloud",category:"Produktivitas",desc:"Contoh listing aplikasi produktivitas.",price:35000,mark:"PC"}
-];
+const ADMIN_WHATSAPP = "6281288393381"; // GANTI dengan nomor WhatsApp admin, format internasional tanpa +
+let products = [];
+
+async function loadProducts() {
+  try {
+    const response = await fetch("/api/products");
+    const result = await response.json();
+
+    if (!response.ok || !result.success || !Array.isArray(result.data)) {
+      throw new Error("Gagal mengambil katalog Omnisaku");
+    }
+
+    products = result.data.map(p => ({
+      id: String(p.variant_id),
+      name: p.name || p.product,
+      category: p.type === "game"
+        ? "Top Up All Game"
+        : "Aplikasi Premium",
+      desc: p.note || p.product,
+      price: Number(p.price),
+      stock: Number(p.stock || 0),
+      image: p.detail?.image_url || p.image_url || "",
+      original: p
+    }));
+
+    renderProducts();
+  } catch (error) {
+    console.error(error);
+    toast("Katalog produk gagal dimuat");
+  }
+}
 let cart = JSON.parse(localStorage.getItem("heliaa_cart") || "[]");
 let activeCategory = "Semua";
 const rupiah = n => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
