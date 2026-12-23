@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Heliaa Store — Premium Digital Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">H</span><span>HELIAA <b>STORE</b></span></a>
+    <nav class="desktop-nav"><a href="#produk">Produk</a><a href="#cara-beli">Cara beli</a><a href="#bantuan">Bantuan</a></nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Cari">⌕</button>
+      <button class="icon-btn cart-trigger" id="cartOpen" aria-label="Keranjang">🛒 <span id="cartCount">0</span></button>
+      <a class="login-link" href="#akun">Akun</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR DIGITAL PARTNER</span>
+        <h1>Upgrade pengalaman digitalmu.</h1>
+        <p>Temukan produk dan layanan digital pilihan dengan proses pemesanan yang mudah dan bantuan admin.</p>
+        <a class="primary-btn" href="#produk">Jelajahi produk <span>→</span></a>
+        <div class="trust-row"><span>✓ Pemesanan mudah</span><span>✓ Bantuan admin</span><span>✓ Status pesanan jelas</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="hero-card"><span class="spark">✦</span><small>DIGITAL COLLECTION</small><strong>Everything<br>in one place.</strong><div class="hero-card-line"></div><span class="hero-card-foot">HELIAA STORE · 2026</span></div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div><span class="benefit-icon">◇</span><span><b>Produk digital</b><small>Katalog praktis</small></span></div>
+      <div><span class="benefit-icon">◎</span><span><b>Bantuan admin</b><small>Dilayani setelah order</small></span></div>
+      <div><span class="benefit-icon">⌁</span><span><b>Proses transparan</b><small>Status pesanan jelas</small></span></div>
+    </section>
+
+    <section class="products-section" id="produk">
+      <div class="section-heading">
+        <div><span class="eyebrow">OUR COLLECTION</span><h2>Produk pilihan</h2><p>Pilih kebutuhan digital yang kamu cari.</p></div>
+        <div class="search-wrap" id="searchWrap"><input id="searchInput" type="search" placeholder="Cari produk..." aria-label="Cari produk"></div>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="Semua">Semua</button>
+        <button class="filter" data-category="Desain">Desain</button>
+        <button class="filter" data-category="Editing">Editing</button>
+        <button class="filter" data-category="Hiburan">Hiburan</button>
+        <button class="filter" data-category="Produktivitas">Produktivitas</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="demo-note">Katalog ini berisi contoh produk. Harga, ketersediaan, dan hak penjualan harus dikonfirmasi sebelum toko dipublikasikan.</p>
+    </section>
+
+    <section class="how-section" id="cara-beli">
+      <span class="eyebrow">SIMPLE PROCESS</span><h2>Cara pemesanan</h2>
+      <div class="steps">
+        <div><span>01</span><b>Pilih produk</b><p>Temukan produk yang kamu butuhkan.</p></div>
+        <div><span>02</span><b>Masukkan keranjang</b><p>Periksa pilihan dan jumlah pesanan.</p></div>
+        <div><span>03</span><b>Konfirmasi ke admin</b><p>Admin mengarahkan proses pembayaran.</p></div>
+        <div><span>04</span><b>Produk dikirim</b><p>Admin mengirim pesanan setelah diverifikasi.</p></div>
+      </div>
+    </section>
+
+    <section class="help-section" id="bantuan">
+      <div><span class="eyebrow">NEED HELP?</span><h2>Butuh bantuan?</h2><p>Hubungi admin Heliaa Store untuk bertanya tentang produk dan pesanan.</p></div>
+      <a class="secondary-btn" id="helpWhatsApp" href="#" target="_blank" rel="noopener">Hubungi admin ↗</a>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">H</span><span>HELIAA <b>STORE</b></span></a><p>© <span id="year"></span> Heliaa Store. All rights reserved.</p><small>Produk digital hanya dijual jika memiliki lisensi atau izin distribusi yang sah.</small></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja">
+    <div class="drawer-head"><div><span class="eyebrow">YOUR ORDER</span><h2>Keranjang</h2></div><button class="close-btn" id="cartClose" aria-label="Tutup">×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-bottom"><div class="total-row"><span>Subtotal</span><b id="cartTotal">Rp0</b></div><p>Konfirmasi akhir harga dan pembayaran dilakukan bersama admin.</p><button class="primary-btn full" id="checkoutBtn">Pesan melalui WhatsApp →</button></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
