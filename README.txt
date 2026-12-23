@@ -27,3 +27,11 @@ Jangan memasukkan data pelanggan atau menerima pembayaran sungguhan sebelum back
 
 ## Catatan produk
 Ganti produk contoh dengan produk yang memiliki lisensi atau hak distribusi yang sah. Jangan menjual akun bersama atau akses yang melanggar ketentuan penyedia aplikasi.
+
+
+SUPABASE CONNECTION
+- Includes the Supabase project URL and browser-safe publishable key supplied by the owner.
+- Never put a Supabase secret/service_role key in frontend files.
+- The home page performs a read-only check against the `products` table.
+- If the status says table/policy needs checking, verify that the products table exists and has an appropriate SELECT RLS policy.
+- This is not yet a production checkout/payment system. Never trust client-submitted prices or order totals.
