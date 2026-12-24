@@ -1,4 +1,4 @@
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ request, env }) {
   const apiKey = env.OMNISAKU_API_KEY;
 
   if (!apiKey) {
@@ -10,7 +10,7 @@ export async function onRequestGet({ env }) {
 
   try {
     const response = await fetch(
-      "https://omnisaku.com/api/v1/products",
+      `https://omnisaku.com/api/v1/products${new URL(request.url).search}`,
       {
         method: "GET",
         headers: {
